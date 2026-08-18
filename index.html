@@ -721,7 +721,12 @@ function renderBody(){
   document.getElementById('tableMount').style.display='none';
   document.getElementById('ganttScroll').style.display='block';
 
-  const pxPerDay = ZOOM_PX[state.zoom];
+  const totalDays = dayIndex(new Date(2027,0,1));
+let pxPerDay = ZOOM_PX[state.zoom];
+if(state.zoom === 'year'){
+  const availableWidth = document.getElementById('ganttScroll').clientWidth - 300; // 300 = --label-w
+  pxPerDay = Math.max(availableWidth / totalDays, ZOOM_PX.year);
+}
   const timelineWidth = dayIndex(new Date(2027,0,1)) * pxPerDay;
   const grid = document.getElementById('ganttGrid');
   grid.style.setProperty('--timeline-w', timelineWidth+'px');
