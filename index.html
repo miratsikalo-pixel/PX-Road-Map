@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PX Team Roadmap · 2026</title>
+<link href="https://fonts.googleapis.com/css?family=Figtree:300,400,500,600,700,800" rel="stylesheet" type="text/css">
+<style>
+:root{
+  --teal:#00a085; --black:#242727; --white:#ffffff; --beige:#f7f2ed;
+  --pine:#025b4c; --gold:#ffc859; --coral:#f27d60; --pistachio:#c4d765;
+  --lavender:#8b9fdc; --mist:#bcd2cf;
+  --soft-gold:#f4e0c1; --soft-coral:#eebcb3; --soft-pistachio:#d5e0ae; --soft-lavender:#c2cbea;
+
+  --surface:#ffffff; --surface-2:#f7f2ed; --border:#e6ded3;
+  --text-primary:#242727; --text-secondary:#5b5b58; --text-muted:#8b8983;
+
+  --s-notstarted-bg:#e7e2da; --s-notstarted-fg:#4a4844;
+  --s-inprogress-bg:#ffc859; --s-inprogress-fg:#402d00;
+  --s-done-bg:#00a085; --s-done-fg:#ffffff;
+  --s-blocked-bg:#f27d60; --s-blocked-fg:#3f1400;
+  --s-onhold-bg:#8f887c; --s-onhold-fg:#ffffff;
+  --s-cancelled-bg:#c9c2b8; --s-cancelled-fg:#3a3833;
+
+  --row-h:44px; --row-gap:4px; --label-w:300px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--beige);
+  color:var(--text-primary);
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:48px;
+}
+a{color:var(--pine);}
+.wrap{max-width:1400px;margin:0 auto;padding:0 24px;}
+
+/* ---------- Header ---------- */
+header.top{
+  background:var(--black);
+  color:var(--white);
+  padding:22px 0;
+  border-bottom:4px solid var(--teal);
+}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand .mark{
+  width:38px;height:38px;border-radius:10px;background:var(--teal);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:var(--black);
+  flex:none;
+}
+.brand h1{font-size:20px;margin:0;font-weight:600;letter-spacing:-0.01em;}
+.brand p{margin:2px 0 0;font-size:13px;color:#d8d5cd;font-weight:400;}
+.header-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.16);
+  color:#f1efe9;
+  padding:6px 12px;border-radius:20px;
+  font-size:12.5px;
+}
+.pill.proto{background:rgba(255,200,89,0.16);border-color:rgba(255,200,89,0.4);color:var(--gold);font-weight:600;}
+.pill a{color:inherit;text-decoration:underline;}
+.btn.refresh-btn{
+  background:var(--teal);border-color:var(--teal);color:#04231d;
+}
+.btn.refresh-btn:hover{background:#00b995;color:#04231d;}
+.btn.refresh-btn:disabled{opacity:0.6;cursor:default;}
+.btn.refresh-btn .spin{display:inline-block;animation:spin 0.9s linear infinite;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.sync-status{font-size:12px;color:#d8d5cd;}
+.sync-status.err{color:var(--coral);font-weight:600;}
+.sync-status.ok{color:var(--pistachio);font-weight:600;}
+
+/* ---------- KPI row ---------- */
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:24px 0 20px;
+}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr);}}
+.stat-tile{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px 16px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.stat-tile .label{font-size:12px;color:var(--text-secondary);font-weight:500;}
+.stat-tile .value{font-size:28px;font-weight:700;letter-spacing:-0.02em;color:var(--text-primary);}
+.stat-tile .value.accent{color:var(--teal);}
+.stat-tile .value.accent-inprogress{color:#b8860b;}
+.stat-tile .sub{font-size:11.5px;color:var(--text-muted);}
+
+/* ---------- Section shell ---------- */
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  margin-bottom:20px;
+  overflow:hidden;
+}
+.card-head{
+  padding:16px 20px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.card-head h2{font-size:15.5px;margin:0;font-weight:600;display:flex;align-items:center;gap:8px;}
+.card-head .desc{font-size:12.5px;color:var(--text-secondary);margin-top:2px;}
+
+/* ---------- Filters ---------- */
+.filters{padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.chip .dot{width:8px;height:8px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,0.12);}
+input[type=search]{
+  border:1px solid var(--border);border-radius:20px;padding:7px 14px;
+  font-family:inherit;font-size:13px;min-width:180px;background:var(--surface-2);
+}
+input[type=search]:focus{outline:none;border-color:var(--teal);background:var(--surface);}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:2px;}
+.seg button{
+  border:none;background:transparent;padding:6px 12px;border-radius:8px;font-family:inherit;
+  font-size:12.5px;font-weight:600;cursor:pointer;color:var(--text-secondary);
+}
+.seg button.active{background:var(--black);color:var(--white);}
+.btn{
+  border:1px solid var(--border);background:var(--surface);color:var(--text-primary);
+  padding:7px 14px;border-radius:20px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+  white-space:nowrap;
+}
+.btn:hover{border-color:var(--teal);color:var(--pine);}
+.btn.primary{background:var(--teal);color:var(--white);border-color:var(--teal);}
+.spacer{flex:1;}
+
+/* dropdown filters */
+.dropdown{position:relative;}
+.dropdown-btn{display:inline-flex;align-items:center;gap:6px;}
+.dropdown-btn .dd-count{
+  background:var(--black);color:#fff;border-radius:10px;font-size:10px;font-weight:700;
+  padding:1px 6px;min-width:16px;text-align:center;
+}
+.dropdown-panel{
+  position:absolute;top:calc(100% + 6px);left:0;z-index:20;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  box-shadow:0 10px 28px rgba(0,0,0,0.14);
+  padding:6px;min-width:220px;max-height:280px;overflow-y:auto;
+  display:none;
+}
+.dropdown-panel.open{display:block;}
+.dropdown-panel label{
+  display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;
+  font-size:12.5px;cursor:pointer;user-select:none;
+}
+.dropdown-panel label:hover{background:var(--surface-2);}
+.dropdown-panel input[type=checkbox]{accent-color:var(--teal);width:14px;height:14px;flex:none;}
+.dropdown-panel .dd-dot{width:9px;height:9px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,0.12);}
+
+/* ---------- Gantt shell ---------- */
+.gantt-scroll{
+  overflow:auto;
+  max-height:72vh;
+  position:relative;
+  background:var(--surface);
+}
+.gantt-grid{
+  display:grid;
+  grid-template-columns:var(--label-w) var(--timeline-w,3000px);
+  width:max-content;
+  position:relative;
+}
+.cell-label{
+  position:sticky;left:0;z-index:3;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  border-right:1px solid var(--border);
+  padding:0 14px;
+  display:flex;align-items:center;
+  min-height:var(--row-h);
+}
+.cell-track{
+  position:relative;
+  border-bottom:1px solid var(--border);
+  min-height:var(--row-h);
+}
+.corner{
+  position:sticky;top:0;left:0;z-index:5;
+  background:var(--black);
+  border-right:1px solid var(--border);
+}
+.ruler-track{
+  position:sticky;top:0;z-index:4;
+  background:var(--black);
+  height:52px;
+}
+.ruler-month{
+  position:absolute;top:0;height:26px;
+  border-left:1px solid rgba(255,255,255,0.16);
+  color:#efece4;font-size:11.5px;font-weight:600;
+  padding:6px 0 0 8px;
+  letter-spacing:0.02em;
+}
+.ruler-week{
+  position:absolute;top:26px;height:26px;
+  border-left:1px solid rgba(255,255,255,0.08);
+  color:#a9a69d;font-size:9.5px;
+  padding:6px 0 0 4px;
+}
+.section-band{
+  grid-column:1 / -1;
+  background:var(--surface-2);
+  border-bottom:1px solid var(--border);
+  padding:8px 14px;
+  font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;
+  color:var(--text-secondary);
+  position:sticky;left:0;
+  display:flex;align-items:center;gap:8px;
+}
+
+/* project label */
+.proj-name-row{display:flex;align-items:center;gap:8px;width:100%;min-width:0;}
+.avatar{
+  width:24px;height:24px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:var(--black);
+  border:1.5px solid rgba(0,0,0,0.06);
+}
+.avatar.unassigned{background:transparent;border:1.5px dashed var(--text-muted);color:var(--text-muted);}
+.proj-title{min-width:0;flex:1;}
+.proj-title .pname{
+  font-size:12.5px;font-weight:600;color:var(--text-primary);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default;
+  display:flex;align-items:center;gap:5px;
+}
+.proj-title .powner{font-size:10.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.filelink-ic{
+  color:var(--text-muted);text-decoration:none;font-size:12px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;border-radius:5px;
+}
+.filelink-ic:hover{background:var(--soft-lavender);color:var(--pine);}
+.desc-flag{color:var(--lavender);font-size:11px;cursor:help;}
+
+/* phase sub-row label */
+.phase-label{padding-left:38px;font-size:11.5px;color:var(--text-secondary);}
+.phase-label .pn{font-weight:500;color:var(--text-primary);}
+
+/* bars */
+.bar{
+  position:absolute;top:9px;height:26px;border-radius:6px;
+  display:flex;align-items:center;
+  font-size:10.5px;font-weight:600;
+  padding:0 8px;white-space:nowrap;overflow:hidden;
+  cursor:pointer;
+  box-shadow:0 0 0 2px var(--surface);
+}
+.bar .ic{margin-right:4px;font-size:10px;}
+.bar.status-notstarted{background:var(--s-notstarted-bg);color:var(--s-notstarted-fg);}
+.bar.status-inprogress{background:var(--s-inprogress-bg);color:var(--s-inprogress-fg);}
+.bar.status-done{background:var(--s-done-bg);color:var(--s-done-fg);}
+.bar.status-blocked{background:var(--s-blocked-bg);color:var(--s-blocked-fg);}
+.bar.status-onhold{background:var(--s-onhold-bg);color:var(--s-onhold-fg);}
+.bar.status-cancelled{background:var(--s-cancelled-bg);color:var(--s-cancelled-fg);text-decoration:line-through;
+  background-image:repeating-linear-gradient(45deg, rgba(0,0,0,0.06) 0 6px, transparent 6px 12px);}
+.bar.fade-start{-webkit-mask-image:linear-gradient(to right, transparent 0, black 40px);mask-image:linear-gradient(to right, transparent 0, black 40px);border-top-left-radius:0;border-bottom-left-radius:0;}
+.bar.fade-end{-webkit-mask-image:linear-gradient(to left, transparent 0, black 40px);mask-image:linear-gradient(to left, transparent 0, black 40px);border-top-right-radius:0;border-bottom-right-radius:0;}
+.tbd-chip{
+  position:absolute;top:11px;height:22px;left:6px;
+  border:1.5px dashed var(--text-muted);border-radius:20px;
+  color:var(--text-muted);font-size:10.5px;font-weight:600;
+  padding:0 10px;display:flex;align-items:center;gap:5px;
+  background:var(--surface-2);
+}
+.marker-launch{
+  position:absolute;top:5px;width:12px;height:12px;
+  background:var(--black);transform:translateX(-6px) rotate(45deg);
+  border-radius:2px;box-shadow:0 0 0 2px var(--surface);cursor:pointer;z-index:2;
+}
+.today-line{
+  position:absolute;top:0;bottom:0;width:2px;background:var(--coral);z-index:2;pointer-events:none;
+}
+.today-flag{
+  position:absolute;top:-1px;left:6px;background:var(--coral);color:#fff;font-size:9.5px;font-weight:700;
+  padding:2px 6px;border-radius:0 0 6px 6px;white-space:nowrap;z-index:2;pointer-events:none;
+}
+.cycle-bar{position:absolute;top:4px;height:24px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;cursor:default;box-shadow:0 0 0 2px var(--surface);}
+.cycle-bar.k-cycle{background:var(--pine);color:#fff;}
+.cycle-bar.k-vacation{background:var(--mist);color:var(--pine);}
+.cycle-lane-label{padding-left:6px;font-size:11px;font-weight:700;color:var(--text-secondary);}
+
+/* tooltip */
+#tooltip{
+  position:fixed;z-index:50;max-width:320px;
+  background:var(--black);color:#f5f3ee;
+  border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.45;
+  box-shadow:0 12px 32px rgba(0,0,0,0.28);
+  pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .1s, transform .1s;
+}
+#tooltip.show{opacity:1;transform:translateY(0);}
+#tooltip .tt-title{font-weight:700;font-size:13px;margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+#tooltip .tt-row{color:#cfccc3;font-size:11.5px;margin-top:2px;}
+#tooltip .tt-desc{margin-top:6px;color:#e8e5dc;font-size:11.5px;}
+#tooltip .tt-warn{margin-top:6px;color:var(--gold);font-size:11px;font-weight:600;}
+
+/* legend */
+.legend{padding:14px 20px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:11.5px;color:var(--text-secondary);border-top:1px solid var(--border);}
+.legend .lg-item{display:flex;align-items:center;gap:6px;}
+.legend .swatch{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(0,0,0,0.12);}
+.legend .swatch.diamond{transform:rotate(45deg);width:9px;height:9px;background:var(--black);}
+.legend .lline{width:14px;height:2px;background:var(--coral);}
+
+/* table view */
+table.roadmap-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+table.roadmap-table th{
+  text-align:left;background:var(--surface-2);padding:10px 14px;font-size:11px;
+  text-transform:uppercase;letter-spacing:0.04em;color:var(--text-secondary);border-bottom:1px solid var(--border);
+  position:sticky;top:0;
+}
+table.roadmap-table td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top;}
+table.roadmap-table tr:hover td{background:var(--surface-2);}
+.status-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700;
+}
+.status-pill.status-notstarted{background:var(--s-notstarted-bg);color:var(--s-notstarted-fg);}
+.status-pill.status-inprogress{background:var(--s-inprogress-bg);color:var(--s-inprogress-fg);}
+.status-pill.status-done{background:var(--s-done-bg);color:var(--s-done-fg);}
+.status-pill.status-blocked{background:var(--s-blocked-bg);color:var(--s-blocked-fg);}
+.status-pill.status-onhold{background:var(--s-onhold-bg);color:var(--s-onhold-fg);}
+.status-pill.status-cancelled{background:var(--s-cancelled-bg);color:var(--s-cancelled-fg);}
+
+.hint{font-size:12px;color:var(--text-muted);padding:10px 20px;}
+footer.foot{padding:20px 0 0;text-align:center;color:var(--text-muted);font-size:11.5px;}
+footer.foot div+div{margin-top:4px;}
+footer.foot a{color:var(--pine);}
+::-webkit-scrollbar{height:10px;width:10px;}
+::-webkit-scrollbar-thumb{background:#d8d2c5;border-radius:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+
+/* ---------- Print / export ---------- */
+@media print{
+  *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; color-adjust:exact !important; }
+  @page{ size: landscape; margin:12mm; }
+  body{background:#fff;padding-bottom:0;}
+  header.top{padding:10px 0;}
+  .header-meta .pill:not(:last-child){display:none;}
+  .header-meta .refresh-btn, .header-meta .sync-status{display:none;}
+  .filters{display:none;}
+  .gantt-scroll{max-height:none !important;overflow:visible !important;}
+  .card{border:1px solid #ddd;break-inside:avoid;}
+  .card-head .desc{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">PX</div>
+      <div>
+        <h1>People Experience Roadmap</h1>
+        <p>Tools &amp; process transformation · 2026</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <button class="btn refresh-btn" id="refreshBtn">🔄 Refresh data</button>
+      <span class="pill" id="syncPill">🕓 Synced <span id="loadedAt"></span></span>
+      <span class="pill">📄 <a href="https://docs.google.com/spreadsheets/d/14NgecLvU09dpW1NoKAbojbGUIUBBPDPAZkujxJMCXnU/edit" target="_blank" rel="noopener">Source sheet</a></span>
+      <span class="sync-status" id="syncStatus"></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="kpis" id="kpiRow"></div>
+
+  <div class="card" id="ganttCard">
+    <div class="card-head">
+      <div>
+        <h2>🗺️ Projects &amp; phases</h2>
+        <div class="desc">Hover a bar for phase details, hover the project name for the full description.</div>
+      </div>
+    </div>
+    <div class="filters">
+      <input type="search" id="searchInput" placeholder="🔍 Search projects…">
+      <div class="seg" id="zoomSeg">
+        <button data-zoom="year" class="active">Year</button>
+        <button data-zoom="month">Month</button>
+        <button data-zoom="week">Week</button>
+      </div>
+      <div class="dropdown" id="statusDropdown">
+        <button class="btn dropdown-btn" data-dd="statusPanel">Status <span class="dd-count" id="statusCount" style="display:none;"></span> ▾</button>
+        <div class="dropdown-panel" id="statusPanel"></div>
+      </div>
+      <div class="dropdown" id="ownerDropdown">
+        <button class="btn dropdown-btn" data-dd="ownerPanel">Owner <span class="dd-count" id="ownerCount" style="display:none;"></span> ▾</button>
+        <div class="dropdown-panel" id="ownerPanel"></div>
+      </div>
+      <button class="btn" id="todayBtn">📍 Today</button>
+      <button class="btn" id="resetBtn">Reset filters</button>
+      <button class="btn" id="viewToggleBtn">📋 Table view</button>
+      <button class="btn" id="printBtn">🖨️ Print / export</button>
+      <div class="spacer"></div>
+    </div>
+
+    <div class="gantt-scroll" id="ganttScroll">
+      <div class="gantt-grid" id="ganttGrid"></div>
+    </div>
+    <div id="tableMount" style="display:none;"></div>
+
+    <div class="legend">
+      <div class="lg-item"><span class="swatch" style="background:var(--s-notstarted-bg)"></span>Not started</div>
+      <div class="lg-item"><span class="swatch" style="background:var(--s-inprogress-bg)"></span>In progress</div>
+      <div class="lg-item"><span class="swatch" style="background:var(--s-done-bg)"></span>Done</div>
+      <div class="lg-item"><span class="swatch" style="background:var(--s-onhold-bg)"></span>On hold</div>
+      <div class="lg-item"><span class="swatch" style="background:var(--s-blocked-bg)"></span>Blocked</div>
+      <div class="lg-item"><span class="swatch" style="background:var(--s-cancelled-bg)"></span>Cancelled</div>
+      <div class="lg-item"><span class="swatch diamond"></span>Launch date</div>
+      <div class="lg-item"><span class="lline"></span>Today</div>
+      <div class="lg-item"><span class="swatch" style="background:var(--pine)"></span>Company cycle</div>
+      <div class="lg-item"><span class="swatch" style="background:var(--mist)"></span>Vacation window</div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div>Built from the <strong>Road Map Draft</strong> tab of the PX Transformation / Enablement Roadmap sheet · dates shown as month-level are approximate until exact dates are added to the sheet</div>
+    <div>Hit <strong>Refresh data</strong> above to pull the latest from the sheet — it doesn't update on its own yet.</div>
+  </footer>
+</div>
+
+<div id="tooltip"></div>
+
+<script>
+const RAW = {"projects":[{"id":"p1","name":"HiBob Implementation","owner":"Florencia Borgognoni","description":null,"fileLabel":null,"fileLink":null,"phases":[{"name":"HiBob Implementation","owner":"Florencia Borgognoni","status":"Done","start":"2026-01-01","startKind":"month","end":"2026-02-28","endKind":"month","launch":null,"milestone":null,"comment":null}]},{"id":"p2","name":"ATS","owner":"TA team","description":null,"fileLabel":null,"fileLink":null,"phases":[{"name":"Legal & commercial review","owner":"TA team","status":"Done","start":"2026-01-01","startKind":"month","end":"2026-02-15","endKind":"exact","launch":null,"milestone":null,"comment":null},{"name":"Ashby implementation","owner":"TA team","status":"Done","start":"2026-03-01","startKind":"month","end":"2026-04-30","endKind":"month","launch":null,"milestone":null,"comment":null}]},{"id":"p3","name":"DPulse","owner":"Paula Andrea Bonetto","description":null,"fileLabel":null,"fileLink":null,"phases":[{"name":"Discovery","owner":"Paula Andrea Bonetto","status":"Done","start":"2026-02-01","startKind":"month","end":"2026-03-31","endKind":"month","launch":null,"milestone":null,"comment":null},{"name":"Development","owner":"Paula Andrea Bonetto","status":"Done","start":"2026-04-01","startKind":"month","end":"2026-07-31","endKind":"month","launch":"2026-07-28","milestone":null,"comment":null}]},{"id":"p4","name":"LMS","owner":"Paula Andrea Bonetto","description":null,"fileLabel":null,"fileLink":null,"phases":[{"name":"Replacement RFI","owner":"Paula Andrea Bonetto","status":"Done","start":"2026-01-25","startKind":"exact","end":"2026-03-06","endKind":"exact","launch":null,"milestone":null,"comment":null},{"name":"Legal & commercial review","owner":"Paula Andrea Bonetto","status":"Done","start":"2026-03-09","startKind":"exact","end":"2026-04-10","endKind":"exact","launch":null,"milestone":null,"comment":null},{"name":"DPLearn by Sana implementation","owner":"Paula Andrea Bonetto","status":"Done","start":"2026-04-13","startKind":"exact","end":"2026-06-19","endKind":"exact","launch":null,"milestone":null,"comment":null}]},{"id":"p5","name":"Leveraging PiXie","owner":"Florencia Borgognoni","description":"PiXie is a Slack-based PX assistant designed to help PX team and managers get quick, reliable answers to People Experience questions directly where they work.\n\nUsers can ask questions in plain language, follow up naturally, and receive answers based on existing PX documentation. PiXie aims to make PX knowledge easier to find and use, while reducing repetitive questions for PX teams and highlighting gaps in existing documentation. 🧚","fileLabel":"PX Tools & Solutions","fileLink":"https://docs.google.com/presentation/d/1aVlMKIICwAMFwr_TKMDlO5t69dLAkfl5QhZg5pKI0hw/edit?slide=id.g409b27ac29e_1_183","phases":[{"name":"Phase 1: Slack Channel Pilot","owner":"Florencia Borgognoni","status":"Done","start":"2026-01-01","startKind":"month","end":"2026-03-31","endKind":"month","launch":null,"milestone":null,"comment":null},{"name":"Phase 2: PiXie DM for PX launch","owner":"Florencia Borgognoni","status":"Done","start":"2026-04-01","startKind":"month","end":"2026-07-31","endKind":"month","launch":"2026-07-28","milestone":null,"comment":null},{"name":"Phase 3: Manager RollOut","owner":"Florencia Borgognoni","status":"In Progress","start":"2026-08-01","startKind":"month","end":"2026-10-31","endKind":"month","launch":"2026-09-01","milestone":null,"comment":null},{"name":"Phase 4: Dream big","owner":"Florencia Borgognoni","status":"Not Started","start":"2026-11-01","startKind":"month","end":null,"endKind":"tbd","launch":null,"milestone":null,"comment":null}]},{"id":"p6","name":"Workforce Planning","owner":"Myroslava Tsikalo","description":"Design and implement a seamless, end-to-end Workforce Planning process connecting Pigment, Ashby, and HiBob.\n\nThe project will establish a single Position ID–based flow across headcount budgeting → recruitment → onboarding → actuals tracking → offboarding/backfills, with clear ownership, automated system integrations, and consistent position and budget data across Finance, PX, TA, and managers.","fileLabel":"[WIP] Project Plan | Workforce Planning","fileLink":"https://docs.google.com/spreadsheets/d/1uVJbmew6YukysxFVTF5cKRF_Fa52OP1FBeiVUSbwfew/edit?pli=1&gid=1304608866","phases":[{"name":"Quick Fixes","owner":"Myroslava Tsikalo","status":"In Progress","start":"2026-08-01","startKind":"month","end":"2026-09-30","endKind":"month","launch":null,"milestone":null,"comment":null},{"name":"Discovery Phase","owner":"Myroslava Tsikalo","status":"In Progress","start":"2026-08-01","startKind":"month","end":"2026-08-31","endKind":"month","launch":null,"milestone":null,"comment":null},{"name":"Plan & Design Phases","owner":"Myroslava Tsikalo","status":"Not Started","start":"2026-09-01","startKind":"month","end":"2026-11-30","endKind":"month","launch":null,"milestone":null,"comment":null},{"name":"Implementation Phase","owner":"Myroslava Tsikalo","status":"Not Started","start":"2026-12-01","startKind":"month","end":null,"endKind":"tbd","launch":null,"milestone":null,"comment":null},{"name":"HyperCare","owner":"Myroslava Tsikalo","status":"Not Started","start":"2026-12-01","startKind":"month","end":null,"endKind":"tbd","launch":null,"milestone":null,"comment":null}]},{"id":"p7","name":"Compensation Tool selection","owner":"Anna Szyszko","description":null,"fileLabel":null,"fileLink":null,"phases":[{"name":"Compensation Tool selection","owner":"Anna Szyszko","status":"Not Started","start":"2026-09-01","startKind":"month","end":null,"endKind":"tbd","launch":null,"milestone":null,"comment":null}]},{"id":"p8","name":"Granola & Ashby","owner":"Natália Freitas","description":"Explore connecting a transcription tool (Granola or similar) with Ashby to auto-fill interview scorecards. Confirm whether Ashby supports MCP and whether Claude can connect to it. Dependent on hiring manager adoption of Granola and legal approval for any new integration.","fileLabel":null,"fileLink":null,"phases":[{"name":"Granola & Ashby","owner":"Natália Freitas","status":"In Progress","start":"2026-08-01","startKind":"month","end":"2026-09-30","endKind":"month","launch":null,"milestone":null,"comment":null}]},{"id":"p9","name":"Feedback tool: ongoing development","owner":"Bartłomiej Kuleszewicz","description":null,"fileLabel":null,"fileLink":null,"phases":[{"name":"Feedback tool: ongoing development","owner":"Bartłomiej Kuleszewicz","status":"In Progress","start":"2026-06-01","startKind":"month","end":null,"endKind":"tbd","launch":null,"milestone":null,"comment":null}]},{"id":"p10","name":"GTM goals tracking","owner":"Bartłomiej Kuleszewicz","description":null,"fileLabel":null,"fileLink":null,"phases":[{"name":"GTM goals tracking","owner":"Bartłomiej Kuleszewicz","status":"In Progress","start":"2026-07-01","startKind":"month","end":"2026-09-30","endKind":"month","launch":null,"milestone":null,"comment":null}]},{"id":"p11","name":"Pay Transparency","owner":"Anna Szyszko","description":null,"fileLabel":null,"fileLink":null,"phases":[{"name":"Pay Transparency","owner":"Anna Szyszko","status":"In Progress","start":"2026-05-01","startKind":"month","end":"2026-09-30","endKind":"month","launch":null,"milestone":null,"comment":null}]},{"id":"p12","name":"Background check tool","owner":"Anna Szyszko","description":null,"fileLabel":null,"fileLink":null,"phases":[{"name":"Background check tool","owner":"Anna Szyszko","status":"Not Started","start":"2026-09-01","startKind":"month","end":null,"endKind":"tbd","launch":null,"milestone":null,"comment":"dates to be clarified"}]},{"id":"p13","name":"Sana AI discovery","owner":"not assigned","description":null,"fileLabel":null,"fileLink":null,"phases":[{"name":"Sana AI discovery","owner":"not assigned","status":"Not Started","start":null,"startKind":"unknown:Novemmber","end":null,"endKind":"tbd","launch":null,"milestone":null,"comment":null}]}],"cycles":[{"group":"Budgeting Process","name":"Budgeting Process","start":"2026-10-01","end":"2026-12-31","kind":"cycle","comment":"dates to be clarified"},{"group":"Re-budgeting","name":"Re-budgeting","start":"2026-05-15","end":"2026-06-15","kind":"cycle","comment":"dates to be clarified"},{"group":"Performance Review","name":"Performance Review","start":"2026-06-15","end":"2026-07-19","kind":"cycle","comment":null},{"group":"Compensation review","name":"Compensation review","start":"2026-07-20","end":"2026-08-29","kind":"cycle","comment":null},{"group":"OIT prep","name":"OIT prep","start":"2026-11-01","end":"2026-12-31","kind":"cycle","comment":null},{"group":"High vacation season","name":"Summer time","start":"2026-08-01","end":"2026-08-31","kind":"vacation","comment":null},{"group":"High vacation season","name":"Christmas time","start":"2026-12-21","end":"2027-01-01","kind":"vacation","comment":null}]}
+;
+
+const TODAY = new Date(2026,7,17); // Aug 17, 2026
+const TIMELINE_START = new Date(2026,0,1);
+const TIMELINE_END = new Date(2026,11,31);
+
+const STATUS_META = {
+  'Not Started': {cls:'status-notstarted', ic:'○'},
+  'In Progress': {cls:'status-inprogress', ic:'▶'},
+  'Done':        {cls:'status-done', ic:'✓'},
+  'Blocked':     {cls:'status-blocked', ic:'⛔'},
+  'On hold':     {cls:'status-onhold', ic:'⏸'},
+  'Cancelled':   {cls:'status-cancelled', ic:'🚫'},
+};
+function statusMeta(s){ return STATUS_META[s] || STATUS_META['Not Started']; }
+
+const OWNER_COLORS = ['#ffc859','#f27d60','#c4d765','#8b9fdc','#bcd2cf','#f4e0c1','#eebcb3','#d5e0ae','#c2cbea'];
+function ownerColor(name){
+  if(!name || /not assigned/i.test(name)) return null;
+  let h=0; for(let i=0;i<name.length;i++) h = (h*31 + name.charCodeAt(i))>>>0;
+  return OWNER_COLORS[h % OWNER_COLORS.length];
+}
+function initials(name){
+  if(!name || /not assigned/i.test(name)) return '?';
+  const parts = name.trim().split(/\s+/);
+  return (parts[0][0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+}
+
+function parseDate(iso){ if(!iso) return null; const [y,m,d]=iso.split('-').map(Number); return new Date(y,m-1,d); }
+function dayIndex(d){ return Math.round((d - TIMELINE_START)/86400000); }
+function fmtShort(d){ if(!d) return '—'; return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
+
+// ---------- derived project status ----------
+function deriveStatus(project){
+  const sts = project.phases.map(p=>p.status);
+  if(sts.includes('Blocked')) return 'Blocked';
+  if(sts.includes('On hold')) return 'On hold';
+  if(sts.includes('In Progress')) return 'In Progress';
+  if(sts.every(s=>s==='Done')) return 'Done';
+  if(sts.every(s=>s==='Cancelled')) return 'Cancelled';
+  return 'Not Started';
+}
+RAW.projects.forEach(p=>{ p.derivedStatus = deriveStatus(p); });
+
+// Project File Link is a rich-text hyperlink in the sheet, which the public read-only export
+// used by the refresh button can't see (it only gets cell text). We keep the links captured at
+// build time here and re-attach them by project name after every live refresh, so "Refresh data"
+// doesn't wipe them out.
+const BASELINE_FILE_LINKS = {};
+RAW.projects.forEach(p=>{ if(p.fileLink) BASELINE_FILE_LINKS[p.name] = {fileLink:p.fileLink, fileLabel:p.fileLabel}; });
+
+// ---------- state ----------
+const state = {
+  zoom:'year',
+  statusFilter:new Set(),
+  ownerFilter:new Set(),
+  search:'',
+  view:'gantt',
+};
+
+const ZOOM_PX = {year:2.6, month:6.5, week:17};
+
+// ---------- KPIs ----------
+function renderKPIs(){
+  const projects = RAW.projects;
+  const total = projects.length;
+  const byStatus = {};
+  projects.forEach(p=>{ byStatus[p.derivedStatus] = (byStatus[p.derivedStatus]||0)+1; });
+
+  const tiles = [
+    {label:'Total projects', value:total, sub:'across PX'},
+    {label:'Completed', value:byStatus['Done']||0, sub:'all phases done', cls:'accent'},
+    {label:'In progress', value:byStatus['In Progress']||0, sub:'actively being worked', cls:'accent-inprogress'},
+    {label:'Not started', value:byStatus['Not Started']||0, sub:'queued up'},
+  ];
+  const mount = document.getElementById('kpiRow');
+  mount.innerHTML = tiles.map(t=>`
+    <div class="stat-tile">
+      <div class="label">${t.label}</div>
+      <div class="value${t.cls?' '+t.cls:''}">${t.value}</div>
+      <div class="sub">${t.sub}</div>
+    </div>`).join('');
+}
+
+// ---------- filter dropdowns ----------
+// renderStatusPanel/renderOwnerPanel rebuild checkbox content + listeners and are safe to call
+// again after a data refresh (owners can change). wireDropdownToggles wires the open/close
+// chrome and must only run once, or the toggle buttons would double-fire.
+function renderStatusPanel(){
+  const statuses = Object.keys(STATUS_META);
+  const statusPanel = document.getElementById('statusPanel');
+  statusPanel.innerHTML = statuses.map(s=>{
+    const meta = statusMeta(s);
+    const dotBg = `var(--${meta.cls.replace('status-','s-')}-bg)`;
+    const checked = state.statusFilter.has(s) ? 'checked' : '';
+    return `<label><input type="checkbox" data-status="${s}" ${checked}><span class="dd-dot" style="background:${dotBg}"></span>${s}</label>`;
+  }).join('');
+  statusPanel.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.addEventListener('change', ()=>{
+      const s = cb.dataset.status;
+      if(cb.checked) state.statusFilter.add(s); else state.statusFilter.delete(s);
+      updateDropdownCount('statusCount', state.statusFilter.size);
+      renderBody();
+    });
+  });
+  updateDropdownCount('statusCount', state.statusFilter.size);
+}
+function renderOwnerPanel(){
+  const owners = [...new Set(RAW.projects.map(p=>p.owner || 'Not assigned'))].sort();
+  // drop filter selections for owners that no longer exist in the refreshed data
+  [...state.ownerFilter].forEach(o=>{ if(!owners.includes(o)) state.ownerFilter.delete(o); });
+  const ownerPanel = document.getElementById('ownerPanel');
+  ownerPanel.innerHTML = owners.map(o=>{
+    const col = ownerColor(o);
+    const checked = state.ownerFilter.has(o) ? 'checked' : '';
+    return `<label><input type="checkbox" data-owner="${escAttr(o)}" ${checked}><span class="dd-dot" style="background:${col||'#c9c2b8'}"></span>${escHtml(o)}</label>`;
+  }).join('');
+  ownerPanel.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.addEventListener('change', ()=>{
+      const o = cb.dataset.owner;
+      if(cb.checked) state.ownerFilter.add(o); else state.ownerFilter.delete(o);
+      updateDropdownCount('ownerCount', state.ownerFilter.size);
+      renderBody();
+    });
+  });
+  updateDropdownCount('ownerCount', state.ownerFilter.size);
+}
+function wireDropdownToggles(){
+  // toggle open/close + outside click to close (clicks inside the panel itself, e.g. on a
+  // checkbox, must NOT close it — only a click truly outside any dropdown does)
+  document.querySelectorAll('.dropdown-btn').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const panel = document.getElementById(btn.dataset.dd);
+      const wasOpen = panel.classList.contains('open');
+      document.querySelectorAll('.dropdown-panel.open').forEach(p=>p.classList.remove('open'));
+      if(!wasOpen) panel.classList.add('open');
+    });
+  });
+  document.querySelectorAll('.dropdown-panel').forEach(panel=>{
+    panel.addEventListener('click', (e)=> e.stopPropagation());
+  });
+  document.addEventListener('click', ()=>{
+    document.querySelectorAll('.dropdown-panel.open').forEach(p=>p.classList.remove('open'));
+  });
+}
+function updateDropdownCount(id, n){
+  const el = document.getElementById(id);
+  el.style.display = n>0 ? 'inline-block' : 'none';
+  el.textContent = n;
+}
+
+// ---------- filtering ----------
+function projectPasses(p){
+  if(state.statusFilter.size && !state.statusFilter.has(p.derivedStatus)) return false;
+  const ownerName = p.owner || 'Not assigned';
+  if(state.ownerFilter.size && !state.ownerFilter.has(ownerName)) return false;
+  if(state.search && !p.name.toLowerCase().includes(state.search.toLowerCase())) return false;
+  return true;
+}
+
+// ---------- cycle overlap check ----------
+function overlapsCycle(phaseStart, phaseEnd){
+  if(!phaseStart) return null;
+  const s = parseDate(phaseStart), e = parseDate(phaseEnd) || s;
+  const hits = [];
+  for(const c of RAW.cycles){
+    if(c.kind!=='cycle') continue;
+    const cs = parseDate(c.start), ce = parseDate(c.end);
+    if(s<=ce && e>=cs) hits.push(c.name);
+  }
+  return hits.length ? hits.join(', ') : null;
+}
+
+// ---------- tooltip ----------
+const tt = document.getElementById('tooltip');
+function showTooltip(html, evt){
+  tt.innerHTML = html;
+  tt.classList.add('show');
+  positionTooltip(evt);
+}
+function positionTooltip(evt){
+  const pad=14;
+  let x = evt.clientX + pad, y = evt.clientY + pad;
+  const rect = tt.getBoundingClientRect();
+  if(x + rect.width > window.innerWidth - 10) x = evt.clientX - rect.width - pad;
+  if(y + rect.height > window.innerHeight - 10) y = evt.clientY - rect.height - pad;
+  tt.style.left = x+'px'; tt.style.top = y+'px';
+}
+function hideTooltip(){ tt.classList.remove('show'); }
+
+// ---------- ruler ----------
+function buildRuler(pxPerDay, showWeeks){
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let html = '';
+  for(let m=0;m<12;m++){
+    const start = new Date(2026,m,1);
+    const end = new Date(2026,m+1,1);
+    const x = dayIndex(start)*pxPerDay;
+    const w = dayIndex(end)*pxPerDay - x;
+    html += `<div class="ruler-month" style="left:${x}px;width:${w}px;">${months[m]}</div>`;
+  }
+  if(showWeeks){
+    let d = new Date(2026,0,1);
+    // align to ISO-ish week starts (just chunk every 7 days from Jan 1)
+    let wk = 1;
+    while(d <= TIMELINE_END){
+      const next = new Date(d); next.setDate(next.getDate()+7);
+      const x = dayIndex(d)*pxPerDay;
+      const w = (dayIndex(next<TIMELINE_END?next:new Date(2027,0,1))*pxPerDay) - x;
+      html += `<div class="ruler-week" style="left:${x}px;width:${w}px;">W${wk}</div>`;
+      d = next; wk++;
+    }
+  }
+  return html;
+}
+
+// ---------- bar builder for a phase ----------
+function phaseBarHTML(project, phase, pxPerDay, rowTop){
+  const s = parseDate(phase.start), e = parseDate(phase.end);
+  const meta = statusMeta(phase.status);
+  let out = '';
+  const overlap = overlapsCycle(phase.start, phase.end);
+
+  if(!s && !e){
+    out += `<div class="tbd-chip" style="top:${rowTop+9}px;" data-tt="1">🕓 Timing TBD</div>`;
+    return {html:out, todayNote:false};
+  }
+  let left, width, extraClass='';
+  if(s && e){
+    left = dayIndex(s)*pxPerDay;
+    width = Math.max((dayIndex(e)-dayIndex(s))*pxPerDay, 10);
+  } else if(s && !e){
+    left = dayIndex(s)*pxPerDay;
+    width = 45*pxPerDay/6.5*6.5; // fixed-ish visual tail
+    width = Math.max(width, 60);
+    extraClass = 'fade-end';
+  } else { // e && !s
+    left = Math.max(dayIndex(e)*pxPerDay - 60, 0);
+    width = dayIndex(e)*pxPerDay - left;
+    extraClass = 'fade-start';
+  }
+  out += `<div class="bar ${meta.cls} ${extraClass}" style="left:${left}px;width:${width}px;top:${rowTop+9}px;"
+    data-tt="1" data-kind="phase" data-pid="${project.id}" data-pname="${escAttr(phase.name)}"
+    ><span class="ic">${meta.ic}</span>${escHtml(phase.name)}</div>`;
+
+  if(phase.launch){
+    const lx = dayIndex(parseDate(phase.launch))*pxPerDay;
+    out += `<div class="marker-launch" style="left:${lx}px;top:${rowTop+5}px;" data-tt="1" data-kind="launch" data-pname="${escAttr(phase.name)}" data-date="${phase.launch}"></div>`;
+  }
+  return {html:out, overlap};
+}
+
+function escHtml(s){ return (s||'').replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function escAttr(s){ return (s||'').replace(/"/g,'&quot;'); }
+
+// ---------- lane packing (keeps overlapping phases from drawing on top of each other) ----------
+function packLanes(phases){
+  const dated = phases.map((ph,idx)=>({ph, idx, s:parseDate(ph.start), e:parseDate(ph.end)||parseDate(ph.start)}))
+    .filter(x=>x.s)
+    .sort((a,b)=> a.s-b.s || a.idx-b.idx);
+  const undated = phases.filter(ph=>!parseDate(ph.start));
+  const laneEnds = []; // last end date per lane
+  const laneOf = new Map();
+  dated.forEach(x=>{
+    // Best-fit, not first-fit: among free lanes (end date before this phase starts), pick the
+    // one whose last phase ended most recently, so sequential/adjacent phases (e.g. "Plan &
+    // Design" -> "Implementation") continue on the same row instead of jumping to whichever
+    // lane happens to appear first in the array.
+    let lane = -1, bestEnd = null;
+    laneEnds.forEach((end, i)=>{
+      if(end < x.s && (bestEnd===null || end > bestEnd)){ bestEnd = end; lane = i; }
+    });
+    if(lane===-1){ lane = laneEnds.length; laneEnds.push(x.e); }
+    else { laneEnds[lane] = x.e; }
+    laneOf.set(x.ph, lane);
+  });
+  const laneCount = Math.max(laneEnds.length, 1);
+  return { laneOf, laneCount, undatedCount: undated.length };
+}
+
+// ---------- main render ----------
+function renderBody(){
+  if(state.view==='table'){ renderTable(); return; }
+  document.getElementById('tableMount').style.display='none';
+  document.getElementById('ganttScroll').style.display='block';
+
+  const pxPerDay = ZOOM_PX[state.zoom];
+  const timelineWidth = dayIndex(new Date(2027,0,1)) * pxPerDay;
+  const grid = document.getElementById('ganttGrid');
+  grid.style.setProperty('--timeline-w', timelineWidth+'px');
+
+  let rows = [];
+
+  // corner + ruler
+  rows.push(`<div class="cell-label corner"></div>`);
+  rows.push(`<div class="cell-track ruler-track" style="min-height:52px;">${buildRuler(pxPerDay, state.zoom!=='year')}</div>`);
+
+  // ---- cycles section: one compact swimlane, themed rows instead of one row per item ----
+  rows.push(`<div class="section-band">📆 Company &amp; EE cycles</div>`);
+  const CYCLE_LANES = [
+    {label:'💼 Budgeting', names:['Budgeting Process','Re-budgeting']},
+    {label:'📊 Performance &amp; Compensation Reviews', names:['Performance Review','Compensation review','OIT prep']},
+    {label:'🌴 Vacations', names:['Summer time','Christmas time']},
+  ];
+  CYCLE_LANES.forEach(lane=>{
+    const items = RAW.cycles.filter(c=>lane.names.includes(c.name));
+    if(!items.length) return;
+    let track = '';
+    items.forEach(c=>{
+      const s = parseDate(c.start), e = parseDate(c.end);
+      const left = dayIndex(s)*pxPerDay, width = Math.max((dayIndex(e)-dayIndex(s))*pxPerDay,8);
+      track += `<div class="cycle-bar k-${c.kind}" style="left:${left}px;width:${width}px;" data-tt="1" data-kind="cycle" data-name="${escAttr(c.name)}" data-start="${c.start}" data-end="${c.end}" data-comment="${escAttr(c.comment||'')}">${escHtml(c.name)}</div>`;
+    });
+    rows.push(`<div class="cell-label" style="min-height:34px;"><div class="cycle-lane-label">${lane.label}</div></div>`);
+    rows.push(`<div class="cell-track" style="min-height:34px;">${track}</div>`);
+  });
+
+  // ---- projects section — always shows every phase, no expand/collapse ----
+  rows.push(`<div class="section-band">Projects</div>`);
+  const filtered = RAW.projects.filter(projectPasses);
+  filtered.forEach(p=>{
+    const col = ownerColor(p.owner);
+    const dMeta = statusMeta(p.derivedStatus);
+
+    // label cell
+    let labelInner = `
+      <div class="proj-name-row">
+        <span class="avatar ${col?'':'unassigned'}" style="background:${col||'transparent'}">${initials(p.owner)}</span>
+        <div class="proj-title">
+          <div class="pname" data-tt="1" data-kind="project" data-pid="${p.id}">${escHtml(p.name)} ${p.description?'<span class="desc-flag">ⓘ</span>':''}</div>
+          <div class="powner">${escHtml(p.owner||'Not assigned')} · ${p.derivedStatus}</div>
+        </div>
+        ${p.fileLink?`<a class="filelink-ic" href="${p.fileLink}" target="_blank" rel="noopener" title="Open project file">🔗</a>`:''}
+      </div>`;
+    rows.push(`<div class="cell-label" data-projrow="${p.id}">${labelInner}</div>`);
+
+    // track cell — all phases as segments in one row.
+    // Phases that overlap in time (e.g. a parallel workstream) get stacked into extra lanes
+    // instead of drawing on top of each other and hiding data.
+    let trackInner = '';
+    const {laneOf, laneCount, undatedCount} = packLanes(p.phases);
+    const LANE_H = 32;
+    p.phases.forEach(ph=>{
+      const lane = laneOf.has(ph) ? laneOf.get(ph) : laneCount; // undated phases go in their own trailing lane
+      const r = phaseBarHTML(p, ph, pxPerDay, lane*LANE_H);
+      trackInner += r.html;
+    });
+    const totalLanes = laneCount + (undatedCount>0 ? 1 : 0);
+    const trackMinHeight = Math.max(44, totalLanes*LANE_H + 18);
+    rows.push(`<div class="cell-track" style="min-height:${trackMinHeight}px;">${trackInner}</div>`);
+  });
+
+  grid.innerHTML = rows.join('');
+
+  // today line overlay (appended to grid, spans full height)
+  const gridHeight = grid.scrollHeight;
+  const todayX = dayIndex(TODAY)*pxPerDay + 300; // offset by label width since overlay sits over full grid
+  const overlay = document.createElement('div');
+  overlay.style.position='absolute'; overlay.style.top='0'; overlay.style.left='0';
+  overlay.style.width=(timelineWidth+300)+'px'; overlay.style.height=gridHeight+'px'; overlay.style.pointerEvents='none';
+  overlay.innerHTML = `<div class="today-line" style="left:${todayX}px;"></div><div class="today-flag" style="left:${todayX+4}px;">TODAY</div>`;
+  grid.appendChild(overlay);
+
+  wireInteractions();
+}
+
+function wireInteractions(){
+  document.querySelectorAll('[data-tt]').forEach(el=>{
+    el.addEventListener('mousemove', positionTooltip);
+    el.addEventListener('mouseenter', (evt)=>{
+      const kind = el.dataset.kind;
+      let html='';
+      if(kind==='project'){
+        const p = RAW.projects.find(x=>x.id===el.dataset.pid);
+        html = `<div class="tt-title">${escHtml(p.name)}</div>`;
+        html += `<div class="tt-row">👤 ${escHtml(p.owner||'Not assigned')}</div>`;
+        html += `<div class="tt-row">${p.derivedStatus} · ${p.phases.length} phase${p.phases.length>1?'s':''}</div>`;
+        if(p.description) html += `<div class="tt-desc">${escHtml(p.description)}</div>`;
+        else html += `<div class="tt-desc" style="color:#a9a69d;">No description yet in the sheet.</div>`;
+        if(p.fileLink) html += `<div class="tt-row">🔗 ${escHtml(p.fileLabel||'Project file')}</div>`;
+      } else if(kind==='phase'){
+        const p = RAW.projects.find(x=>x.id===el.dataset.pid);
+        const ph = p.phases.find(x=>x.name===el.dataset.pname);
+        html = `<div class="tt-title">${escHtml(ph.name)}</div>`;
+        html += `<div class="tt-row">👤 ${escHtml(ph.owner||'Not assigned')} · ${ph.status}</div>`;
+        html += `<div class="tt-row">📅 ${fmtShort(parseDate(ph.start))} → ${ph.end?fmtShort(parseDate(ph.end)):'TBD'}</div>`;
+        if(ph.launch) html += `<div class="tt-row">🚀 Launch: ${fmtShort(parseDate(ph.launch))}</div>`;
+        const ov = overlapsCycle(ph.start, ph.end);
+        if(ov) html += `<div class="tt-warn">⚠️ Overlaps with ${escHtml(ov)}</div>`;
+      } else if(kind==='launch'){
+        html = `<div class="tt-title">🚀 Launch date</div><div class="tt-row">${escHtml(el.dataset.pname)}</div><div class="tt-row">${fmtShort(parseDate(el.dataset.date))}</div>`;
+      } else if(kind==='cycle'){
+        html = `<div class="tt-title">${escHtml(el.dataset.name)}</div><div class="tt-row">📅 ${fmtShort(parseDate(el.dataset.start))} → ${fmtShort(parseDate(el.dataset.end))}</div>`;
+        if(el.dataset.comment) html += `<div class="tt-row">💬 ${escHtml(el.dataset.comment)}</div>`;
+      } else if(kind==='1' && el.classList.contains('tbd-chip')){
+        html = `<div class="tt-title">🕓 Timing not yet set</div><div class="tt-row">Add start/end dates in the sheet to place this on the timeline.</div>`;
+      }
+      showTooltip(html, evt);
+    });
+    el.addEventListener('mouseleave', hideTooltip);
+  });
+}
+
+// ---------- table view ----------
+function renderTable(){
+  document.getElementById('ganttScroll').style.display='none';
+  const mount = document.getElementById('tableMount');
+  mount.style.display='block';
+  const filtered = RAW.projects.filter(projectPasses);
+  let rowsHtml = filtered.map(p=>{
+    const meta = statusMeta(p.derivedStatus);
+    const first = p.phases[0], last = p.phases[p.phases.length-1];
+    return `<tr>
+      <td><strong>${escHtml(p.name)}</strong>${p.fileLink?` · <a href="${p.fileLink}" target="_blank" rel="noopener">file</a>`:''}</td>
+      <td>${escHtml(p.owner||'Not assigned')}</td>
+      <td><span class="status-pill ${meta.cls}">${p.derivedStatus}</span></td>
+      <td>${p.phases.length}</td>
+      <td>${fmtShort(parseDate(first.start))} → ${last.end?fmtShort(parseDate(last.end)):'TBD'}</td>
+      <td>${escHtml((p.description||'').slice(0,140))}${p.description && p.description.length>140?'…':''}</td>
+    </tr>`;
+  }).join('');
+  mount.innerHTML = `<table class="roadmap-table">
+    <thead><tr><th>Project</th><th>Owner</th><th>Status</th><th># Phases</th><th>Timeframe</th><th>Description</th></tr></thead>
+    <tbody>${rowsHtml}</tbody>
+  </table>`;
+}
+
+// ---------- live refresh from the Google Sheet ----------
+// Reads the "Road Map Draft" tab straight from Google's public gviz endpoint (works because the
+// sheet is shared as "anyone with the link"). Loaded via a <script> tag (JSONP), not fetch(),
+// so it works from a plain double-clicked HTML file too (no CORS/server needed).
+// Note: this pulls values only — it can't see the rich-text hyperlinks in the "Project File
+// Link" column, so those are preserved from BASELINE_FILE_LINKS instead (see above).
+const SHEET_ID = '14NgecLvU09dpW1NoKAbojbGUIUBBPDPAZkujxJMCXnU';
+const SHEET_NAME = 'Road Map Draft';
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+// 3-letter abbreviation -> month index, used to recognize "Jan 25", "March 6", "Jun 19", etc.
+const MONTH_ABBR = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+
+function gvizCellRaw(row, col){
+  const c = row && row.c && row.c[col];
+  if(!c) return null;
+  if(c.v === null || c.v === undefined || c.v === '') return null;
+  return c.v;
+}
+// Mirrors the Python date parser used to build the original dataset, with one extra case gviz
+// forced on us: the Start/End Date columns mix month-only text ("January") with exact dates
+// ("Jan 25") in the same column, so Google's read-only export decides the whole column is text
+// and serializes even the exact dates as plain strings like "Jan 25" instead of a structured
+// Date(...) value (only columns that are consistently date-typed, like Launch Date, come through
+// as "Date(y,m,d)"). So besides Date(...) and a bare month name, we also recognize "Mon[th] D"
+// text and parse it as an exact day. No year is present in that text, so a default is assumed —
+// the caller (gvizParseTable) corrects the year forward by one when an end date would otherwise
+// land before its start date (e.g. "Dec 21" → "Jan 1").
+function gvizParseDate(raw, isEnd, year){
+  if(raw === null || raw === undefined) return {iso:null, kind:null};
+  const s = String(raw).trim();
+  const dm = s.match(/^Date\((\d+),(\d+),(\d+)\)$/);
+  if(dm){
+    const y=+dm[1], mo=+dm[2], d=+dm[3];
+    const dt = new Date(y, mo, d);
+    return {iso: dt.toISOString().slice(0,10), kind:'exact'};
+  }
+  if(/^tbd$/i.test(s) || s==='') return {iso:null, kind:'tbd'};
+  const mdMatch = s.match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s*(\d{4})?$/);
+  if(mdMatch){
+    const abbr = mdMatch[1].slice(0,3).toLowerCase();
+    if(MONTH_ABBR.hasOwnProperty(abbr)){
+      const mo = MONTH_ABBR[abbr];
+      const day = +mdMatch[2];
+      const y = mdMatch[3] ? +mdMatch[3] : year;
+      const dt = new Date(y, mo, day);
+      return {iso: dt.toISOString().slice(0,10), kind:'exact'};
+    }
+  }
+  const monthIdx = MONTH_NAMES.findIndex(mn=>mn===s);
+  if(monthIdx>=0){
+    let dt;
+    if(isEnd){
+      dt = monthIdx===11 ? new Date(year,11,31) : new Date(year, monthIdx+1, 0);
+    } else {
+      dt = new Date(year, monthIdx, 1);
+    }
+    return {iso: dt.toISOString().slice(0,10), kind:'month'};
+  }
+  return {iso:null, kind:'unknown'};
+}
+// When a start/end pair is parsed independently with the same default year, a range that
+// actually wraps into the next year (e.g. Christmas time: "Dec 21" -> "Jan 1") looks backwards.
+// If that happens, push the end date forward a year.
+function resolveDatePair(startD, endD){
+  if(startD.iso && endD.iso && endD.iso < startD.iso){
+    const d = new Date(endD.iso+'T00:00:00');
+    d.setFullYear(d.getFullYear()+1);
+    return {...endD, iso: d.toISOString().slice(0,10)};
+  }
+  return endD;
+}
+function gvizParseTable(table){
+  const rows = table.rows;
+  const col = {project:0, phase:1, owner:2, status:3, start:4, end:5, launch:6, milestone:7, desc:29, fileLabel:30, comment:31};
+  const parsed = [];
+  for(let i=2; i<rows.length; i++){ // spreadsheet row 3 (index 2) onward
+    const r = rows[i];
+    if(!r) continue;
+    const project = gvizCellRaw(r, col.project);
+    const phase = gvizCellRaw(r, col.phase);
+    const owner = gvizCellRaw(r, col.owner);
+    const status = gvizCellRaw(r, col.status);
+    const desc = gvizCellRaw(r, col.desc);
+    const fileLabel = gvizCellRaw(r, col.fileLabel);
+    const comment = gvizCellRaw(r, col.comment);
+    const milestone = gvizCellRaw(r, col.milestone);
+    if(!project && !phase && !owner && !status && !desc && !fileLabel && !comment) continue;
+    const startD = gvizParseDate(gvizCellRaw(r, col.start), false, 2026);
+    let endD = gvizParseDate(gvizCellRaw(r, col.end), true, 2026);
+    endD = resolveDatePair(startD, endD);
+    const launchD = gvizParseDate(gvizCellRaw(r, col.launch), false, 2026);
+    parsed.push({
+      project, phase: typeof phase==='string'?phase.trim():phase, owner, status,
+      start: startD.iso, startKind: startD.kind, end: endD.iso, endKind: endD.kind,
+      launch: launchD.iso, milestone,
+      description: typeof desc==='string'?desc.trim():desc,
+      fileLabel: typeof fileLabel==='string'?fileLabel.trim():fileLabel,
+      comment,
+    });
+  }
+  // group into projects + cycles exactly like the original Python build step
+  const projects = []; const cycles = [];
+  let cur = null, mode = 'projects';
+  parsed.forEach(r=>{
+    if(r.project === 'Projects') return;
+    if(r.project === 'Company & EE cycles dates'){ mode = 'cycles'; return; }
+    if(mode === 'cycles'){
+      const group = r.project || (cycles.length ? cycles[cycles.length-1].group : null);
+      const name = r.phase || group;
+      const kind = (group && /vacation/i.test(group)) ? 'vacation' : 'cycle';
+      cycles.push({group, name, start:r.start, end:r.end, kind, comment:r.comment});
+      return;
+    }
+    if(r.project){
+      cur = {id:'p'+(projects.length+1), name:r.project, owner:r.owner, description:r.description,
+             fileLabel:r.fileLabel, fileLink:null, phases:[]};
+      projects.push(cur);
+    }
+    if(!cur) return;
+    if(!cur.owner && r.owner) cur.owner = r.owner;
+    if(!cur.description && r.description) cur.description = r.description;
+    if(!cur.fileLabel && r.fileLabel) cur.fileLabel = r.fileLabel;
+    cur.phases.push({
+      name: r.phase || r.project, owner: r.owner || cur.owner, status: r.status,
+      start: r.start, startKind: r.startKind, end: r.end, endKind: r.endKind,
+      launch: r.launch, milestone: r.milestone, comment: r.comment,
+    });
+  });
+  return {projects, cycles};
+}
+
+let refreshInFlight = false;
+function setSyncStatus(msg, cls){
+  const el = document.getElementById('syncStatus');
+  el.textContent = msg;
+  el.className = 'sync-status' + (cls?(' '+cls):'');
+  if(msg) setTimeout(()=>{ if(el.textContent===msg){ el.textContent=''; el.className='sync-status'; } }, 6000);
+}
+function refreshFromSheet(){
+  if(refreshInFlight) return;
+  refreshInFlight = true;
+  const btn = document.getElementById('refreshBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin">🔄</span> Refreshing…';
+
+  const cbName = '__gvizRoadmapCB';
+  let done = false;
+  const cleanup = (script)=>{
+    delete window[cbName];
+    if(script && script.parentNode) script.parentNode.removeChild(script);
+    refreshInFlight = false;
+    btn.disabled = false;
+    btn.innerHTML = '🔄 Refresh data';
+  };
+  const timeoutId = setTimeout(()=>{
+    if(done) return;
+    done = true;
+    cleanup(script);
+    setSyncStatus('⚠️ Refresh timed out — check your connection.', 'err');
+  }, 15000);
+
+  window[cbName] = function(dataTable){
+    if(done) return;
+    done = true;
+    clearTimeout(timeoutId);
+    try{
+      const parsed = gvizParseTable(dataTable.table);
+      if(!parsed.projects.length) throw new Error('Sheet returned no project rows');
+      // re-attach known file links (and anything the sheet DOES still carry as plain text, if ever added)
+      parsed.projects.forEach(p=>{
+        if(!p.fileLink){
+          const known = BASELINE_FILE_LINKS[p.name];
+          if(known){ p.fileLink = known.fileLink; p.fileLabel = p.fileLabel || known.fileLabel; }
+        }
+        p.derivedStatus = deriveStatus(p);
+      });
+      RAW.projects = parsed.projects;
+      RAW.cycles = parsed.cycles;
+      renderKPIs();
+      renderOwnerPanel();
+      renderBody();
+      document.getElementById('loadedAt').textContent = new Date().toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+      setSyncStatus('✅ Updated from sheet', 'ok');
+    } catch(err){
+      setSyncStatus('⚠️ Couldn\'t read the sheet data — it may have changed shape.', 'err');
+    }
+    cleanup(script);
+  };
+
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq`
+    + `?sheet=${encodeURIComponent(SHEET_NAME)}&headers=0&tqx=out:json;responseHandler:${cbName}`;
+  const script = document.createElement('script');
+  script.src = url;
+  script.onerror = ()=>{
+    if(done) return;
+    done = true;
+    clearTimeout(timeoutId);
+    setSyncStatus('⚠️ Couldn\'t reach the sheet — make sure it\'s shared as "anyone with the link".', 'err');
+    cleanup(script);
+  };
+  document.body.appendChild(script);
+}
+
+// ---------- controls wiring ----------
+document.getElementById('refreshBtn').addEventListener('click', refreshFromSheet);
+document.getElementById('zoomSeg').addEventListener('click', (e)=>{
+  const btn = e.target.closest('button'); if(!btn) return;
+  document.querySelectorAll('#zoomSeg button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  state.zoom = btn.dataset.zoom;
+  renderBody();
+  if(state.zoom!=='year') scrollToToday();
+});
+document.getElementById('searchInput').addEventListener('input', (e)=>{ state.search = e.target.value; renderBody(); });
+document.getElementById('todayBtn').addEventListener('click', scrollToToday);
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  state.statusFilter.clear(); state.ownerFilter.clear(); state.search='';
+  document.getElementById('searchInput').value='';
+  document.querySelectorAll('#statusPanel input[type=checkbox], #ownerPanel input[type=checkbox]').forEach(cb=>cb.checked=false);
+  updateDropdownCount('statusCount', 0);
+  updateDropdownCount('ownerCount', 0);
+  renderBody();
+});
+document.getElementById('viewToggleBtn').addEventListener('click', (e)=>{
+  state.view = state.view==='gantt' ? 'table' : 'gantt';
+  e.target.textContent = state.view==='gantt' ? '📋 Table view' : '🗺️ Gantt view';
+  renderBody();
+});
+document.getElementById('printBtn').addEventListener('click', ()=>{
+  // Print prints better from the full-year, gantt view — switch to it, print, then restore.
+  const prevZoom = state.zoom, prevView = state.view;
+  state.zoom = 'year'; state.view = 'gantt';
+  document.querySelectorAll('#zoomSeg button').forEach(b=>b.classList.toggle('active', b.dataset.zoom==='year'));
+  renderBody();
+  requestAnimationFrame(()=>{
+    window.print();
+    state.zoom = prevZoom; state.view = prevView;
+    document.querySelectorAll('#zoomSeg button').forEach(b=>b.classList.toggle('active', b.dataset.zoom===prevZoom));
+    renderBody();
+  });
+});
+function scrollToToday(){
+  const pxPerDay = ZOOM_PX[state.zoom];
+  const container = document.getElementById('ganttScroll');
+  const x = dayIndex(TODAY)*pxPerDay;
+  container.scrollLeft = Math.max(x - container.clientWidth/2 + 150, 0);
+}
+
+// ---------- init ----------
+document.getElementById('loadedAt').textContent = new Date().toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+renderKPIs();
+renderStatusPanel();
+renderOwnerPanel();
+wireDropdownToggles();
+renderBody();
+setTimeout(scrollToToday, 50);
+</script>
+</body>
+</html>
